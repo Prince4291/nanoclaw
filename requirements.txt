@@ -1,0 +1,19 @@
+# NanoClaw 运行依赖（版本为本机验证过的组合）
+# 安装：python -m pip install -r requirements.txt
+
+# 模型与 Agent 编排
+openai==3.7.0
+langchain-core==1.7.0
+langchain-deepseek==1.1.1
+langgraph==1.2.17
+langgraph-checkpoint-sqlite==3.1.2
+
+# 渠道
+aiohttp==3.14.3
+lark-oapi==1.7.3
+
+# 工具与技能
+httpx==0.28.1
+html2text==2025.4.15
+mcp==1.29.1
+PyYAML==6.0.3

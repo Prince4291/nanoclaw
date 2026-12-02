@@ -1,0 +1,37 @@
+{
+  "api_key": "填你的 key（或用环境变量 NANOCLAW_API_KEY）",
+  "base_url": "https://api.siliconflow.cn/v1",
+  "models": {
+    "main": "deepseek-ai/DeepSeek-V4-Flash",
+    "subagent": "Qwen/Qwen3.5-35B-A3B",
+    "cheap": "Qwen/Qwen3.5-4B"
+  },
+  "workspace": ".",
+  "max_iterations": 32,
+  "agent_engine": "native",
+  "temperature": 0.7,
+  "request_timeout": 60,
+  "max_retries": 1,
+  "agent_task_timeout": 180,
+  "task_token_budget": 0,
+  "confirm_timeout": 120,
+  "stream": true,
+  "confirm_risky": true,
+  "memory_write_mode": "confirm",
+  "shell_timeout": 60,
+  "trace_enabled": true,
+  "trace_dir": "workspace/traces",
+  "enable_cli": false,
+  "bocha_api_key": "",
+  "mcp_servers": {},
+  "web": {
+    "host": "127.0.0.1",
+    "port": 8080
+  },
+  "feishu": {
+    "app_id": "",
+    "app_secret": ""
+  },
+  "history_window": 40,
+  "feishu_ack": true
+}
