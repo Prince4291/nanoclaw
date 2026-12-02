@@ -1,10 +1,12 @@
 # NanoClaw
 
 一个多渠道（Web / CLI / 飞书）的轻量 Agent 运行框架：调模型 → 用工具 → 结果回灌，直到任务完成。
-四千行左右，Python + asyncio，双引擎（手写循环 / LangGraph）。
+约六千行 Python（不含依赖），asyncio 驱动，双引擎（手写循环 / LangGraph）。
 
 > 这个 README 只讲**怎么跑**和**几条不能破的约束**。设计上的取舍写在代码注释里
 > （每个「为什么不用 X」旁边都有理由），踩过的坑在下面「已知边界」一节。
+
+![一条消息的生命周期：渠道 → 总线 → 网关 → 循环 ⇄ 工具](docs/architecture.png)
 
 ## 快速开始
 
@@ -125,3 +127,7 @@ Web/CLI/飞书 ──> MessageBus ──> Gateway ──> Turn ──> AgentLoop
 5. **Web 的 `client_id` 由客户端指定**：会话即身份，而身份是自称的。生产上要
    服务端签发并绑定 cookie。
 6. **没有成本看板**：token 用量已进 trace 和预算，但还没有按会话聚合的视图。
+
+## License
+
+MIT，见 [LICENSE](LICENSE)。
