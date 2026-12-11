@@ -16,7 +16,7 @@ cp config.example.json config.json     # 填 api_key / base_url / 模型名
 .venv/bin/python main.py               # 打开终端打印的 http://127.0.0.1:8080
 ```
 
-跑回归评测（不联网、不花钱，16 条）：
+跑回归评测（不联网、不花钱，18 条）：
 
 ```bash
 .venv/bin/python -m eval.run_all
@@ -57,7 +57,7 @@ Web/CLI/飞书 ──> MessageBus ──> Gateway ──> Turn ──> AgentLoop
   待确认动作、trace。两个引擎共用，行为一致。
 - **trace**（`agent/trace.py`）：一轮一个 JSONL，含 meta / thinking / tool /
   tool_result / turn_end。密钥自动打码（`agent/redact.py`）。可回放。
-- **评测**（`eval/`）：16 条用例，全部确定性（脚本化模型，不联网）。测的是循环
+- **评测**（`eval/`）：18 条用例，全部确定性（脚本化模型，不联网）。测的是循环
   本身：熔断有没有补回执、取消会不会留半截历史、预算会不会真停、确认会不会卡死。
 - **确认**：`exec` 的命令分三档——硬拦（`rm -rf`）、要确认（`mv`/`git push`/`>`
   覆盖）、直接跑（读操作）。写 `<workspace>/workspace/memory/` 也要确认，且只追加不覆盖。
